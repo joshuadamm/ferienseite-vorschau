@@ -75,12 +75,7 @@ const formular = {
     <label>E-Mail oder Telefon<input id="kontaktweg" required></label>
     <label>Möchten Sie uns etwas sagen? (freiwillig)<textarea id="notiz" rows="2"></textarea></label>
     <button class="knopf">Unverbindlich anfragen</button><p class="klein">Wir antworten persönlich. Erst mit unserer Zusage ist gebucht.</p></form>`,
-  2: () => `<form id="f"><label>Ihr Name<input id="name" autocomplete="name" required></label>
-    <label>E-Mail<input id="mail" type="email" autocomplete="email" required></label>
-    <label>Telefon<input id="tel" type="tel" autocomplete="tel" required></label>
-    <fieldset><legend>Bezahlen mit</legend><label><input type="radio" name="z" id="z1" checked>Karte</label><label><input type="radio" name="z" id="z2">PayPal</label></fieldset>
-    <button class="knopf">Zahlungspflichtig buchen</button><p class="klein">Vorschau: Es wird nichts gebucht oder abgebucht. Stornoregeln fehlen noch.</p></form>`,
-  3: () => `<p>Diese Nachricht ist fertig vorbereitet:</p><div class="nachricht"></div>
+  2: () => `<p>Diese Nachricht ist fertig vorbereitet:</p><div class="nachricht"></div>
     <a class="knopf" id="wa" href="https://wa.me/${D.whatsapp}?text=${encodeURIComponent(text())}">Per WhatsApp senden</a>
     <a class="knopf zweit" href="${mailLink(text())}">Per E-Mail senden</a>
     <a class="knopf zweit" href="tel:${D.telefon}">Anrufen: 039822 296040</a>
@@ -108,7 +103,6 @@ $("rechts").addEventListener("click", e => {
 $("rechts").addEventListener("submit", async e => {
   e.preventDefault();
   const r = $("rechts");
-  if (variante === 2) { r.innerHTML = `<h3>Hier käme die Buchungsbestätigung</h3><p>Das ist nur eine Vorschau. Es wurde nichts gebucht und nichts bezahlt.</p><p>Im Betrieb übernimmt an dieser Stelle ein Buchungssystem: Zahlung, Bestätigung per E-Mail und Sperren des Zeitraums.</p><button type="button" class="text-knopf" id="neu">Noch einmal ansehen</button>`; return; }
   const t = text($("name").value.trim(), $("kontaktweg").value.trim(), $("notiz").value.trim());
   if (D.formularUrl) {
     const k = e.target.querySelector(".knopf"); k.disabled = true; k.textContent = "Wird gesendet …";
@@ -124,11 +118,10 @@ $("rechts").addEventListener("submit", async e => {
 });
 function alles() { kalender(); rechts(); }
 
-/* ---------- Vorschau der drei Wege ---------- */
+/* ---------- Vorschau der Buchungswege ---------- */
 const WEGE = {
   1: ["Anfrage", "Gäste sehen freie Tage und Preis und schicken eine Anfrage mit zwei Angaben. Ihr sagt zu oder ab."],
-  2: ["Sofort buchen", "Gäste buchen und zahlen direkt. Dafür braucht ihr ein Buchungssystem mit Monatsgebühr."],
-  3: ["Nachricht", "Gäste schicken eine fertige Nachricht per WhatsApp oder E-Mail oder rufen an. Ganz ohne Formular."]
+  2: ["Nachricht", "Gäste schicken eine fertige Nachricht per WhatsApp oder E-Mail oder rufen an. Ganz ohne Formular."]
 };
 function wege() {
   $("wege").innerHTML = Object.entries(WEGE).map(([k, w]) => `<button type="button" data-w="${k}" aria-pressed="${+k === variante}">${w[0]}</button>`).join("");

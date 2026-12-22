@@ -1,8 +1,8 @@
 // Alles, was sich ändern kann, steht hier. Der Rest der Seite muss dafür nicht angefasst werden.
 const DATEN = {
-  // Buchungsweg: 1 = Anfrage, 2 = Sofortbuchung, 3 = Nachricht
+  // Buchungsweg: 1 = Anfrage, 2 = Nachricht
   variante: 1,
-  vorschau: true,          // true zeigt den Umschalter für die drei Varianten; für Gäste auf false stellen
+  vorschau: true,          // true zeigt den Umschalter für die beiden Varianten; für Gäste auf false stellen
 
   preis: 99,               // Euro pro Nacht für 2 Personen
   mindestNaechte: 6,
